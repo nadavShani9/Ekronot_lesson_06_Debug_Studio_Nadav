@@ -41,7 +41,10 @@ Image *ReadImage(const char* filename)
 {
 	std::ifstream is(filename, std::ifstream::binary);
 	if (!is)
+	{
+		std::cerr << "Error opening file: " << filename << std::endl;
 		return nullptr;
+	}
 
 	Image* img = new Image();
 
@@ -94,6 +97,7 @@ Image *GenerateDummyImage(uint16_t width, uint16_t height)
 int main()
 {
 	Image *im = ReadImage("img1.magi");
+	std::cout << im->data << std::endl;
 	FreeImage(im);
 
 	return 0;
